@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaivanridinglife-ui.github.io/KAIVAN-/sitemap.xml
