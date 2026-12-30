@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>-KAIVAN-</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="-KAIVAN-">
+<meta property="og:description" content="KAIVAN Streetwear · Lookbook, Items, Crew & Events">
+<meta property="og:image" content="https://kaivanridinglife-ui.github.io/KAIVAN-/og-image.jpg">
+<meta property="og:url" content="https://kaivanridinglife-ui.github.io/KAIVAN-/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="-KAIVAN-">
+<meta name="twitter:description" content="KAIVAN Streetwear · Lookbook, Items, Crew & Events">
+<meta name="twitter:image" content="https://kaivanridinglife-ui.github.io/KAIVAN-/og-image.jpg">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --muted: #6b6b6b;
+    --rule: #e6e6e3;
+    --slot-bg: #f4f4f2;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --mono: "JetBrains Mono", "Pretendard", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* Minimal White Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 16px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .logo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    flex-shrink: 0;
+  }
+
+  .logo-link img {
+    height: 21px;
+    width: auto;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .nav a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .nav a:active,
+  .nav a:hover { color: var(--ink); }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* Empty Photo Slot */
+  .slot {
+    width: 100%;
+    background: var(--slot-bg);
+    border: 1px dashed #c8c8c3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #80807b;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .slot strong {
+    color: var(--ink);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Hero */
+  .hero { padding: 20px 0 36px; }
+
+  .hero-frame {
+    width: 100%;
+    overflow: hidden;
+    background: #f4f4f2;
+  }
+
+  .hero-frame img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 76vh;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .hero-caption {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    flex-wrap: wrap;
+  }
+
+  .hero-caption a:hover,
+  .hero-caption a:active {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .hero-meta {
+    margin-top: 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-logo-sub {
+    height: 22px;
+    width: auto;
+  }
+
+  .hero-tagline {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  @media (max-width: 520px) {
+    .hero-tagline { text-align: left; }
+  }
+
+  /* Sections */
+  .sec {
+    padding: 40px 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+
+  .sec-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-family: var(--mono);
+  }
+
+  .sec-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Lookbook Grid */
+  .lb-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  @media (min-width: 640px) {
+    .lb-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 20px;
+    }
+  }
+
+  .lb-img {
+    width: 100%;
+    overflow: hidden;
+    background: var(--slot-bg);
+  }
+
+  .lb-img img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .lb-slot { aspect-ratio: 4 / 5; }
+
+  .lb-row {
+    margin-top: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .lb-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .lb-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* Ruled Index */
+  .idx-list { border-top: 1px solid var(--rule); }
+
+  .idx-row {
+    width: 100%;
+    border-bottom: 1px solid var(--rule);
+    padding: 16px 2px;
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    min-height: 54px;
+    transition: opacity 0.15s;
+  }
+
+  button.idx-row:active { opacity: 0.5; }
+
+  /* Product Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.98);
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal.open { display: flex; }
+
+  .modal-inner {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 8px;
+  }
+
+  .modal-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .modal-close {
+    font-family: var(--mono);
+    font-size: 12px;
+    min-width: 64px;
+    min-height: 40px;
+    text-align: right;
+  }
+
+  .modal-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 50vh;
+    object-fit: cover;
+    object-position: center center;
+    background: #f4f4f2;
+  }
+
+  .modal-thumbs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 4px 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-thumb {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--rule);
+    background: #f4f4f2;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .modal-thumb.active {
+    border-color: var(--ink);
+  }
+
+  .modal-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .modal-count {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .modal-empty {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--slot-bg);
+    border: 1px dashed #c8c8c3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .modal-badge {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: auto;
+    margin: 2px 0 4px;
+    background: transparent;
+  }
+
+  .modal-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #2c2c2c;
+  }
+
+  .modal-specs {
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .spec-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .spec-line span:first-child { color: var(--muted); }
+
+  .idx-num { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .idx-name { font-size: 15px; font-weight: 600; }
+  .idx-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  /* Crew */
+  .crew-slot {
+    aspect-ratio: 16 / 10;
+    margin-bottom: 10px;
+  }
+
+  .crew-cap {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .sub-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin: 26px 0 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .surf-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .surf-slot {
+    aspect-ratio: 3 / 4;
+    font-size: 10px;
+    padding: 8px;
+  }
+
+  /* Events */
+  .ev-row {
+    border-bottom: 1px solid var(--rule);
+    padding: 15px 0;
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .ev-date { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .ev-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .ev-note { font-size: 12.5px; color: var(--muted); }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--ink);
+    padding: 44px 0 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .footer-logo { height: 30px; width: auto; }
+
+  .footer-ig {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-ig:active { background: var(--ink); color: #fff; }
+
+  .footer-note {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 380px;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo-link" href="#">
+    <img src="logo-box-black.png" alt="KAIVAN">
+  </a>
+  <nav class="nav" aria-label="메뉴">
+    <a href="#lookbook">LOOKBOOK</a>
+    <a href="#items">ITEMS</a>
+    <a href="#crew">CREW</a>
+    <a href="#info">INFO</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-frame">
+      <img src="img/look-02.jpg" alt="KAIVAN 작업실 화보">
+    </div>
+    <div class="hero-caption">
+      <span>STUDIO ARCHIVE · Do you need some STEEZE?</span>
+      <span>KAIVAN</span>
+    </div>
+    <div class="hero-meta">
+      <img class="hero-logo-sub" src="logo-strike-black.png" alt="-KAIVAN-">
+      <p class="hero-tagline">
+        STEEZY · Independent Streetwear<br>
+        Ulsan / Busan · Showroom Only
+      </p>
+    </div>
+  </section>
+
+  <!-- Lookbook -->
+  <section id="lookbook" class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title">LOOKBOOK</h2>
+      <span class="sec-sub">06 SHOTS</span>
+    </div>
+    <div class="lb-grid">
+      <div>
+        <div class="lb-img"><img src="img/look-01.jpg" alt="Look 01"></div>
+        <div class="lb-row"><span class="lb-name">Look 01</span><span class="lb-tag">부산광역시 어딘가의 주차장</span></div>
+        <div class="hero-caption" style="margin-top:4px;">
+          <span>Model <a href="https://www.instagram.com/shrimp__wj/" target="_blank" rel="noopener">@shrimp__wj</a></span>
+        </div>
+      </div>
+      <div>
+        <div class="lb-img"><img src="img/hero.jpg" alt="Look 02 서핑 화보"></div>
+        <div class="lb-row"><span class="lb-name">Look 02</span><span class="lb-tag">부산광역시 송정 서프로드 앞 바다</span></div>
+        <div class="hero-caption" style="margin-top:4px;">
+          <span>Model <a href="https://www.instagram.com/wally_01z/" target="_blank" rel="noopener">@wally_01z</a></span>
+        </div>
+      </div>
+      <div>
+        <div class="lb-img"><img src="img/look-03.jpg" alt="Look 03 파도 컷" style="object-position: center top;"></div>
+        <div class="lb-row"><span class="lb-name">Look 03</span><span class="lb-tag">Point Danger Lookout, Gold Coast</span></div>
+        <div class="hero-caption" style="margin-top:4px;">
+          <span>Photo <a href="https://www.instagram.com/yuseongyeon_kaivan/" target="_blank" rel="noopener">@yuseongyeon_kaivan</a></span>
+          <span>Tweed Terrace, Coolangatta QLD 4225</span>
+        </div>
+      </div>
+      <div>
+        <div class="lb-img"><img src="img/look-04.jpg" alt="Look 04" style="object-position: center 22%;"></div>
+        <div class="lb-row"><span class="lb-name">Look 04</span><span class="lb-tag">KAIVAN CORE TEE</span></div>
+        <div class="hero-caption" style="margin-top:4px;">
+          <span>Model <a href="https://www.instagram.com/wally_01z/" target="_blank" rel="noopener">@wally_01z</a></span>
+        </div>
+      </div>
+      <div>
+        <div class="lb-img"><img src="img/look-05.jpg" alt="Look 05 수원 여기산 스케이트 파크" style="object-position: center 46%;"></div>
+        <div class="lb-row"><span class="lb-name">Look 05</span><span class="lb-tag">수원 여기산 스케이트 파크</span></div>
+        <div class="hero-caption" style="margin-top:4px;">
+          <span>Model <a href="https://www.instagram.com/ye06njun/" target="_blank" rel="noopener">@ye06njun</a></span>
+          <span>Crew <a href="https://www.instagram.com/scc_streetmtb/" target="_blank" rel="noopener">@scc_streetmtb</a></span>
+        </div>
+      </div>
+      <div>
+        <div class="lb-img"><img src="img/look-06.jpg" alt="Look 06 골드코스트 스티커 슬랩" style="object-position: center 45%;"></div>
+        <div class="lb-row"><span class="lb-name">Look 06</span><span class="lb-tag">Point Danger Lookout, Gold Coast</span></div>
+        <div class="hero-caption" style="margin-top:4px;">
+          <span>Photo <a href="https://www.instagram.com/yuseongyeon_kaivan/" target="_blank" rel="noopener">@yuseongyeon_kaivan</a></span>
+          <span>Tweed Terrace, Coolangatta QLD 4225</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Items Index -->
+  <section id="items" class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title">ITEMS</h2>
+      <span class="sec-sub">TAP FOR PHOTO</span>
+    </div>
+    <div class="idx-list" id="idxList">
+      <button class="idx-row" type="button" data-item="0">
+        <span class="idx-num">01</span>
+        <span class="idx-name">KAIVAN original t-shirt</span>
+        <span class="idx-meta">BLK / WHT →</span>
+      </button>
+      <button class="idx-row" type="button" data-item="1">
+        <span class="idx-num">02</span>
+        <span class="idx-name">Snake Camo Hoodie</span>
+        <span class="idx-meta">COMING SOON →</span>
+      </button>
+      <button class="idx-row" type="button" data-item="2">
+        <span class="idx-num">03</span>
+        <span class="idx-name">Beanie &amp; Necklace</span>
+        <span class="idx-meta">ACCESSORIES →</span>
+      </button>
+      <button class="idx-row" type="button" data-item="3">
+        <span class="idx-num">04</span>
+        <span class="idx-name">Stickers &amp; Decals</span>
+        <span class="idx-meta">GOODS →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Crew -->
+  <section id="crew" class="sec">
+    <button type="button" id="crewBannerBtn" aria-label="SCC CREW 상세 보기" style="width:100%; display:block; margin-bottom:14px; padding:0; border:0; background:none; cursor:pointer; text-align:left;">
+      <img src="img/crew-logo.jpg" alt="SUICIDE CREW" style="width:100%; height:auto; display:block;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0 0; font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:0.06em;">
+        <span>@scc_streetmtb</span>
+        <span>눌러보세요 →</span>
+      </div>
+    </button>
+
+    <button type="button" id="surfBannerBtn" aria-label="SURFING CREW 상세 보기" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:8px; padding:18px 0 4px; border:0; background:none; cursor:pointer;">
+      <img src="img/surf-logo.png" alt="SURFING CREW" style="width:168px; height:168px; display:block; border-radius:50%;">
+      <span style="font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:0.06em;">눌러보세요 →</span>
+    </button>
+  </section>
+
+  <!-- Events -->
+  <section id="info" class="sec">
+    <div class="sec-head">
+      <h2 class="sec-title">EVENTS</h2>
+      <span class="sec-sub">2026</span>
+    </div>
+    <div class="idx-list">
+      <button type="button" id="naruEventBtn" class="ev-row" style="width:100%; border:0; border-bottom:1px solid var(--rule); background:none; text-align:left; cursor:pointer; padding:14px 0;">
+        <span class="ev-date">2026.12.26</span>
+        <div style="flex:1;">
+          <div class="ev-title" style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+            <span>Christmas After @ 부산 나루공원</span>
+            <span style="font-family:var(--mono); font-size:10px; font-weight:400; color:var(--muted); white-space:nowrap;">눌러보세요 →</span>
+          </div>
+          <div class="ev-note">커뮤니티 모임 · 바이크 게임 · 굿즈 나눔</div>
+        </div>
+      </button>
+      <div class="ev-row">
+        <span class="ev-date">2026.07</span>
+        <div>
+          <div class="ev-title">KAIVAN STEEZIEST MATCH</div>
+          <div class="ev-note">영상 콘테스트 · 우승자 임재빈</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img class="footer-logo" src="logo-strike-black.png" alt="-KAIVAN-">
+    <a class="footer-ig" href="https://www.instagram.com/k_a_i_v_a_n_/" target="_blank" rel="noopener">@k_a_i_v_a_n_ ↗</a>
+    <p class="footer-note">
+      본 페이지는 KAIVAN 브랜드 및 크루 소개용 쇼룸입니다. 현재 온라인 결제 및 판매는 진행하지 않습니다.
+    </p>
+  </footer>
+</main>
+
+<!-- Product Detail Modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <span class="modal-title" id="mTitle"></span>
+      <button class="modal-close" id="mClose" type="button">CLOSE ✕</button>
+    </div>
+    <img class="modal-img" id="mImg" src="" alt="" style="display:none;">
+    <video class="modal-img" id="mVideo" controls playsinline preload="metadata" style="display:none; background:#000; object-fit:contain;"></video>
+    <div class="modal-empty" id="mEmpty" style="display:none;">PHOTO · 추가 예정</div>
+    <div class="modal-count" id="mCount" style="display:none;"></div>
+    <div class="modal-thumbs" id="mThumbs" style="display:none;"></div>
+    <img class="modal-badge" id="mBadge" src="" alt="" style="display:none;">
+    <p class="modal-desc" id="mDesc"></p>
+    <div class="modal-specs" id="mSpecs"></div>
+  </div>
+</div>
+
+<!-- Naru Park Event Modal -->
+<div class="modal" id="naruModal" role="dialog" aria-modal="true" aria-labelledby="nTitle">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <span class="modal-title" id="nTitle">2026.12.26 · Christmas After</span>
+      <button class="modal-close" id="nClose" type="button">CLOSE ✕</button>
+    </div>
+    <p class="modal-desc" style="margin-bottom:2px;">부산 APEC 나루공원 · 커뮤니티 모임 &amp; 굿즈 나눔</p>
+    <div style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">
+      <img src="img/event-naru/01-bw-group.jpg" alt="B&amp;W Group" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/02-color-group.jpg" alt="Color Group" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/03-day-01.jpg" alt="Daytime Group 01" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/04-day-02.jpg" alt="Daytime Group 02" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/05-day-03.jpg" alt="Daytime Group 03" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/06-day-04.jpg" alt="Daytime Group 04" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/07-merida.jpg" alt="Merida Dirt Jumper" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/08-bikes-line.jpg" alt="Bikes Lineup" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/09-scott.jpg" alt="Scott Dirt Jumper" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/10-happybike.jpg" alt="Merida and Happy Bike" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/11-red-dh.jpg" alt="Red Specialized DH" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/12-rider.jpg" alt="Rider Night Portrait" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/13-location.jpg" alt="APEC Naru Park Location" style="width:100%; height:auto; display:block;">
+      <img src="img/event-naru/14-hotpack.jpg" alt="THE Hot Pack" style="width:100%; height:auto; display:block;">
+    </div>
+  </div>
+</div>
+
+<!-- Surf Crew Modal -->
+<div class="modal" id="surfModal" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <span class="modal-title" id="sTitle">SURFING CREW · -KAIVAN-</span>
+      <button class="modal-close" id="sClose" type="button">CLOSE ✕</button>
+    </div>
+    <div style="display:flex; justify-content:center; padding:6px 0 2px;">
+      <img src="img/surf-logo.png" alt="SURFING CREW" style="width:140px; height:140px; display:block; border-radius:50%;">
+    </div>
+    <a href="https://www.instagram.com/surfing.crew_kaivan/" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--rule); font-family:var(--mono); font-size:12px; color:var(--ink); text-decoration:none;">
+      <span>CREW INSTAGRAM</span>
+      <span>@surfing.crew_kaivan ↗</span>
+    </a>
+    <div style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">
+      <img src="img/surf/01-mint-board.jpg" alt="Surf 01" style="width:100%; height:auto; display:block;">
+      <img src="img/surf/02-byron-tee.jpg" alt="Surf 02" style="width:100%; height:auto; display:block;">
+      <img src="img/surf/03-duo-beach.jpg" alt="Surf 03" style="width:100%; height:auto; display:block;">
+      <img src="img/surf/04-duo-waves.jpg" alt="Surf 04" style="width:100%; height:auto; display:block;">
+      <img src="img/surf/05-paddle-out.jpg" alt="Surf 05" style="width:100%; height:auto; display:block;">
+      <img src="img/surf/06-wally-wait.jpg" alt="Surf 06" style="width:100%; height:auto; display:block;">
+      <img src="img/surf/07-wave-barrel.jpg" alt="Surf 07" style="width:100%; height:auto; display:block;">
+      <img src="img/surf/08-lineup.jpg" alt="Surf 08" style="width:100%; height:auto; display:block;">
+    </div>
+  </div>
+</div>
+
+<!-- Crew Overview Modal -->
+<div class="modal" id="crewModal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <span class="modal-title" id="cTitle">SCC CREW · SUICIDE CREW</span>
+      <button class="modal-close" id="cClose" type="button">CLOSE ✕</button>
+    </div>
+    <img src="img/crew-logo.jpg" alt="SUICIDE CREW" style="width:100%; height:auto; display:block;">
+    <a href="https://www.instagram.com/scc_streetmtb/" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--rule); font-family:var(--mono); font-size:12px; color:var(--ink); text-decoration:none;">
+      <span>CREW INSTAGRAM</span>
+      <span>@scc_streetmtb ↗</span>
+    </a>
+    <div id="crewMemberCards" style="display:flex; flex-direction:column; gap:14px; padding-top:4px;">
+      <div style="border-bottom:1px solid var(--rule); padding-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+          <button type="button" data-open-member="0" style="font-family:var(--mono); font-size:13px; font-weight:700; color:var(--ink); padding:0; text-align:left; cursor:pointer;">01 · 정연준 <span style="font-weight:400; font-size:10.5px; color:var(--muted); margin-left:4px;">눌러보세요 →</span></button>
+          <a href="https://www.instagram.com/ye06njun/" target="_blank" rel="noopener" style="font-family:var(--mono); font-size:11px; color:var(--ink); text-decoration:underline;">@ye06njun ↗</a>
+        </div>
+        <div style="position:relative; cursor:pointer;" data-open-member="0"><img src="img/crew/ye06njun/01-ridge-front.jpg" alt="정연준" style="width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 58%; display:block;"></div>
+      </div>
+      <div style="border-bottom:1px solid var(--rule); padding-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+          <button type="button" data-open-member="1" style="font-family:var(--mono); font-size:13px; font-weight:700; color:var(--ink); padding:0; text-align:left; cursor:pointer;">02 · 조용훈 <span style="font-weight:400; font-size:10.5px; color:var(--muted); margin-left:4px;">눌러보세요 →</span></button>
+          <a href="https://www.instagram.com/habitualmemories/" target="_blank" rel="noopener" style="font-family:var(--mono); font-size:11px; color:var(--ink); text-decoration:underline;">@habitualmemories ↗</a>
+        </div>
+        <div style="position:relative; cursor:pointer;" data-open-member="1"><img src="img/crew/yonghoon/01-snake-hoodie.jpg" alt="조용훈" style="width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 28%; display:block;"></div>
+      </div>
+      <div style="border-bottom:1px solid var(--rule); padding-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+          <button type="button" data-open-member="2" style="font-family:var(--mono); font-size:13px; font-weight:700; color:var(--ink); padding:0; text-align:left; cursor:pointer;">03 · 임재빈 <span style="font-weight:400; font-size:10.5px; color:var(--muted); margin-left:4px;">눌러보세요 →</span></button>
+          <a href="https://www.instagram.com/scc_jeabeen1m/" target="_blank" rel="noopener" style="font-family:var(--mono); font-size:11px; color:var(--ink); text-decoration:underline;">@scc_jeabeen1m ↗</a>
+        </div>
+        <div style="position:relative; cursor:pointer;" data-open-member="2"><img src="img/crew/jaebeen/02-poster.jpg" alt="임재빈" style="width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center center; display:block;"><span style="position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,0.72); color:#fff; font-family:var(--mono); font-size:10px; padding:3px 7px; letter-spacing:0.06em;">▶ CLIP · 4</span></div>
+      </div>
+      <div style="border-bottom:1px solid var(--rule); padding-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+          <button type="button" data-open-member="3" style="font-family:var(--mono); font-size:13px; font-weight:700; color:var(--ink); padding:0; text-align:left; cursor:pointer;">04 · 채종현 <span style="font-weight:400; font-size:10.5px; color:var(--muted); margin-left:4px;">눌러보세요 →</span></button>
+          <a href="https://www.instagram.com/scc_jonghyun/" target="_blank" rel="noopener" style="font-family:var(--mono); font-size:11px; color:var(--ink); text-decoration:underline;">@scc_jonghyun ↗</a>
+        </div>
+        <div style="position:relative; cursor:pointer;" data-open-member="3"><img src="img/crew/jonghyun/01-scc-jersey.jpg" alt="채종현" style="width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 22%; display:block;"><span style="position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,0.72); color:#fff; font-family:var(--mono); font-size:10px; padding:3px 7px; letter-spacing:0.06em;">▶ CLIP · 3</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ITEMS = [
+    {
+      title: "01 · KAIVAN original t-shirt",
+      images: [
+        ["img/tee/03-studio-both.jpg", "Studio Flatlay (BLK & WHT)", "center center"],
+        ["img/tee/04-blk-lime.jpg", "Black · Editorial Cut", "center 96%"],
+        ["img/tee/05-blk-bianchi.jpg", "Black · Night Track Bike", "center 45%"],
+        ["img/tee/06-wht-standert.jpg", "White · Rooftop Standert", "center 62%"],
+        ["img/tee/07-wht-bmx.jpg", "White · BMX Night", "center 42%"],
+        ["img/look-04.jpg", "White · Vinyl Shop (@wally_01z)", "center 48%"],
+        ["img/ramp-tee.jpg", "White · Graffiti Ramp", "center 45%"],
+        ["img/tee/08-wally-walk.jpg", "White · Street Walk (@wally_01z)", "center 82%"],
+        ["img/look-05.jpg", "White · Yeogisan Skatepark (@ye06njun)", "center 72%"]
+      ],
+      desc: "실크스크린으로 제작한 카이반의 첫 제품.",
+      specs: [["SEASON", "2026 SUMMER"], ["COLOR", "BLACK / WHITE"], ["QTY", "30 PCS (15 / 15)"]]
+    },
+    {
+      title: "02 · Snake Camo Hoodie",
+      images: [
+        ["img/snake/01-fullbody.jpg", "Model · Full Body Cut", "center 50%"],
+        ["img/snake/02-seated.jpg", "Model · Seated Bike Cut", "center 35%"],
+        ["img/snake/03-detail-sleeve.jpg", "Detail · Camo Snake Sleeves", "center 0%"],
+        ["img/snake/04-flatlay.jpg", "Flatlay · Chest & Sleeves", "center 50%"],
+        ["img/snake/05-collage.jpg", "Detail Collage", "center center"],
+        ["img/snake/06-graphic.jpg", "Graphic · Camo Snake Jungle", "center center"]
+      ],
+      desc: "Snake Camo Edition",
+      specs: [["MOTIF", "CAMO SNAKE"], ["COLOR", "BLACK / CAMO"], ["STATUS", "COMING SOON"]]
+    },
+    {
+      title: "03 · Beanie & Necklace",
+      images: [
+        ["img/acc/06-beanie-mat.jpg", "KAIVAN Beanie & Stickers", "center center", "contain"],
+        ["img/acc/01-pendant-studio.jpg", "Silver Cutout Pendant · Studio", "center 68%"],
+        ["img/acc/02-pendant-hand.jpg", "Pendant · Close-up", "center 52%"],
+        ["img/acc/03-pendant-bw.jpg", "Chain & Pendant · B&W", "center 55%"],
+        ["img/acc/04-pendant-palm.jpg", "Pendant · In Hand", "center 50%"],
+        ["img/acc/05-pendant-tee.jpg", "Pendant · On Tee", "center 32%"],
+        ["img/acc/07-beanie-model.jpg", "3-Crown Beanie · Full Body", "center 20%"]
+      ],
+      desc: "KAIVAN Accessories",
+      specs: [["ITEMS", "BEANIE / NECKLACE"], ["COLOR", "BLACK / SILVER"], ["STATUS", "ARCHIVE"]]
+    },
+    {
+      title: "04 · Stickers & Decals",
+      images: [
+        ["img/sticker/01-stack.jpg", "KAIVAN Sticker Stack", "center center"],
+        ["img/sticker/02-crown-strips.jpg", "-KAIVAN- Crown Strips", "center 50%"],
+        ["img/sticker/03-decal-sheet.jpg", "Glossy Decal Sheet (BLK / WHT)", "center center"],
+        ["img/sticker/04-size.jpg", "Size Guide (8.6cm × 3.5cm)", "center center", "contain"]
+      ],
+      desc: "KAIVAN Sticker Decal",
+      specs: [["SIZE", "제품마다 다름"], ["COLOR", "BLACK / WHITE"], ["USE", "EVENT / CREW"]]
+    }
+  ];
+
+  const modal = document.getElementById("modal");
+  const mTitle = document.getElementById("mTitle");
+  const mImg = document.getElementById("mImg");
+  const mVideo = document.getElementById("mVideo");
+  const mEmpty = document.getElementById("mEmpty");
+  const mBadge = document.getElementById("mBadge");
+  const mCount = document.getElementById("mCount");
+  const mThumbs = document.getElementById("mThumbs");
+  const mDesc = document.getElementById("mDesc");
+  const mSpecs = document.getElementById("mSpecs");
+
+  function stopVideo() {
+    mVideo.pause();
+    mVideo.removeAttribute("src");
+    mVideo.removeAttribute("poster");
+    mVideo.style.display = "none";
+  }
+
+  function showGalleryIndex(imgs, idx) {
+    const [src, label, pos, fit, poster] = imgs[idx];
+    const isVid = /\.mp4$/i.test(src);
+    if (isVid) {
+      mImg.style.display = "none";
+      mVideo.style.display = "block";
+      mVideo.poster = poster || "";
+      mVideo.src = src;
+      mVideo.load();
+    } else {
+      stopVideo();
+      mImg.style.display = "block";
+      mImg.src = src;
+      mImg.alt = label;
+      mImg.style.objectPosition = pos || "center center";
+      mImg.style.objectFit = fit || "cover";
+      mImg.style.background = fit === "contain" ? "#ffffff" : "#f4f4f2";
+    }
+    mCount.textContent = `${idx + 1} / ${imgs.length} · ${label}`;
+    mThumbs.querySelectorAll(".modal-thumb").forEach((t, i) => {
+      t.classList.toggle("active", i === idx);
+    });
+  }
+
+  document.querySelectorAll("[data-item]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const it = ITEMS[Number(btn.dataset.item)];
+      mTitle.textContent = it.title;
+      const imgs = it.images || [];
+      if (imgs.length) {
+        mEmpty.style.display = "none";
+        mCount.style.display = "block";
+        mThumbs.style.display = imgs.length > 1 ? "flex" : "none";
+        mThumbs.innerHTML = "";
+        imgs.forEach(([src, label, pos, fit, poster], i) => {
+          const tb = document.createElement("button");
+          tb.type = "button";
+          tb.className = "modal-thumb" + (i === 0 ? " active" : "");
+          tb.innerHTML = `<img src="${poster || src}" alt="${label}">`;
+          tb.addEventListener("click", () => showGalleryIndex(imgs, i));
+          mThumbs.appendChild(tb);
+        });
+        showGalleryIndex(imgs, 0);
+      } else {
+        stopVideo();
+        mImg.src = "";
+        mImg.style.display = "none";
+        mEmpty.style.display = "flex";
+        mCount.style.display = "none";
+        mThumbs.style.display = "none";
+        mThumbs.innerHTML = "";
+      }
+      if (it.badge) {
+        mBadge.src = it.badge;
+        mBadge.alt = it.title;
+        mBadge.style.display = "block";
+      } else {
+        mBadge.src = "";
+        mBadge.style.display = "none";
+      }
+      mDesc.textContent = it.desc || "";
+      mDesc.style.display = it.desc ? "block" : "none";
+      mSpecs.innerHTML = it.specs
+        .map(([k, v]) => `<div class="spec-line"><span>${k}</span><span>${v}</span></div>`)
+        .join("");
+      modal.classList.add("open");
+    });
+  });
+
+  document.getElementById("mClose").addEventListener("click", () => { stopVideo(); modal.classList.remove("open"); });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) { stopVideo(); modal.classList.remove("open"); }
+  });
+
+  // SCC Crew roster data (ready to fill IG handles & photos step by step)
+  const CREW_MEMBERS = [
+    {
+      num: "01",
+      name: "정연준",
+      ig: "@ye06njun",
+      igUrl: "https://www.instagram.com/ye06njun/",
+      role: "수어사이드 팀장",
+      images: [
+        ["img/crew/ye06njun/01-ridge-front.jpg", "Ridge · Merida MTB", "center 58%"],
+        ["img/crew/ye06njun/02-ridge-down.jpg", "Ridge · Looking Down", "center 58%"],
+        ["img/crew/ye06njun/03-ramp.jpg", "Specialized Ramp", "center 55%"],
+        ["img/look-05.jpg", "Yeogisan Skatepark", "center 48%"]
+      ]
+    },
+    {
+      num: "02",
+      name: "조용훈",
+      ig: "@habitualmemories",
+      igUrl: "https://www.instagram.com/habitualmemories/",
+      role: "SCC CREW",
+      images: [
+        ["img/crew/yonghoon/01-snake-hoodie.jpg", "Snake Camo Hoodie · Seated", "center 28%"],
+        ["img/crew/yonghoon/02-bmx-sit.jpg", "BMX Night · Front", "center 40%"],
+        ["img/crew/yonghoon/03-bmx-back.jpg", "BMX Night · Back Print", "center 35%"],
+        ["img/crew/yonghoon/04-daylight.jpg", "Daylight Boardwalk", "center 20%"]
+      ]
+    },
+    {
+      num: "03",
+      name: "임재빈",
+      ig: "@scc_jeabeen1m",
+      igUrl: "https://www.instagram.com/scc_jeabeen1m/",
+      role: "STEEZIEST WINNER · SCC",
+      images: [
+        ["img/crew/jaebeen/02.webp", "Clip 01 · Looping", "center center", "contain", "img/crew/jaebeen/02-poster.jpg"],
+        ["img/crew/jaebeen/03.webp", "Clip 02 · Looping", "center center", "contain", "img/crew/jaebeen/03-poster.jpg"],
+        ["img/crew/jaebeen/04.webp", "Clip 03 · Looping", "center center", "contain", "img/crew/jaebeen/04-poster.jpg"],
+        ["img/crew/jaebeen/01.webp", "Clip 04 · Looping", "center center", "contain", "img/crew/jaebeen/01-poster.jpg"]
+      ]
+    },
+    {
+      num: "04",
+      name: "채종현",
+      ig: "@scc_jonghyun",
+      igUrl: "https://www.instagram.com/scc_jonghyun/",
+      role: "SCC CREW",
+      images: [
+        ["img/crew/jonghyun/01-scc-jersey.jpg", "Dirt Jumper · SCC Jersey", "center 22%"],
+        ["img/crew/jonghyun/02-lime-mtb.jpg", "Black Tee · Lime MTB", "center 96%"],
+        ["img/crew/jonghyun/03.webp", "Riding Clip · Looping", "center center", "contain", "img/crew/jonghyun/03-poster.jpg"]
+      ]
+    }
+  ];
+
+  const crewModal = document.getElementById("crewModal");
+  const crewMemberCards = document.getElementById("crewMemberCards");
+
+  function openCrewOverview() {
+    crewModal.classList.add("open");
+  }
+  crewMemberCards.querySelectorAll("[data-open-member]").forEach((b) => {
+    b.addEventListener("click", () => {
+      crewModal.classList.remove("open");
+      openMemberModal(Number(b.dataset.openMember));
+    });
+  });
+
+  function openMemberModal(idx) {
+    const m = CREW_MEMBERS[idx];
+    mTitle.textContent = `${m.num} · ${m.name}`;
+    const imgs = m.images || [];
+    if (imgs.length) {
+      mEmpty.style.display = "none";
+      mCount.style.display = "block";
+      mThumbs.style.display = imgs.length > 1 ? "flex" : "none";
+      mThumbs.innerHTML = "";
+      imgs.forEach(([src, label, pos, fit, poster], i) => {
+        const tb = document.createElement("button");
+        tb.type = "button";
+        tb.className = "modal-thumb" + (i === 0 ? " active" : "");
+        tb.style.position = "relative";
+        tb.innerHTML = `<img src="${poster || src}" alt="${label}">${/\.(mp4|webp)$/i.test(src) ? `<span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.28); color:#fff; font-size:14px;">▶</span>` : ""}`;
+        tb.addEventListener("click", () => showGalleryIndex(imgs, i));
+        mThumbs.appendChild(tb);
+      });
+      showGalleryIndex(imgs, 0);
+    } else {
+      stopVideo();
+      mImg.src = "";
+      mImg.style.display = "none";
+      mEmpty.style.display = "flex";
+      mEmpty.textContent = `${m.name} · PHOTO 추가 예정`;
+      mCount.style.display = "none";
+      mThumbs.style.display = "none";
+      mThumbs.innerHTML = "";
+    }
+    mBadge.src = "";
+    mBadge.style.display = "none";
+    mDesc.textContent = m.role;
+    mDesc.style.display = "block";
+    const igVal = m.ig
+      ? `<a href="${m.igUrl}" target="_blank" rel="noopener" style="color:var(--ink); text-decoration:underline;">${m.ig} ↗</a>`
+      : "추가 예정";
+    mSpecs.innerHTML = [
+      ["CREW", `<a href="https://www.instagram.com/scc_streetmtb/" target="_blank" rel="noopener" style="color:var(--ink); text-decoration:underline;">@scc_streetmtb ↗</a>`],
+      ["INSTAGRAM", igVal]
+    ].map(([k, v]) => `<div class="spec-line"><span>${k}</span><span>${v}</span></div>`).join("");
+    modal.classList.add("open");
+  }
+
+  document.getElementById("crewBannerBtn").addEventListener("click", openCrewOverview);
+  document.querySelectorAll("[data-member]").forEach((btn) => {
+    btn.addEventListener("click", () => openMemberModal(Number(btn.dataset.member)));
+  });
+  document.getElementById("cClose").addEventListener("click", () => crewModal.classList.remove("open"));
+  crewModal.addEventListener("click", (e) => {
+    if (e.target === crewModal) crewModal.classList.remove("open");
+  });
+
+  const surfModal = document.getElementById("surfModal");
+  document.getElementById("surfBannerBtn").addEventListener("click", () => surfModal.classList.add("open"));
+  document.getElementById("sClose").addEventListener("click", () => surfModal.classList.remove("open"));
+  surfModal.addEventListener("click", (e) => {
+    if (e.target === surfModal) surfModal.classList.remove("open");
+  });
+
+  const naruModal = document.getElementById("naruModal");
+  document.getElementById("naruEventBtn").addEventListener("click", () => naruModal.classList.add("open"));
+  document.getElementById("nClose").addEventListener("click", () => naruModal.classList.remove("open"));
+  naruModal.addEventListener("click", (e) => {
+    if (e.target === naruModal) naruModal.classList.remove("open");
+  });
+</script>
+</body>
+</html>
