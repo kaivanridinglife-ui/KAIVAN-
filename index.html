@@ -165,17 +165,58 @@
   .hero { padding: 20px 0 36px; }
 
   .hero-frame {
+    position: relative;
     width: 100%;
-    overflow: hidden;
-    background: #f4f4f2;
+    background: #fff;
+    display: flex;
+    justify-content: center;
   }
 
-  .hero-frame img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    max-height: 76vh;
-    object-fit: cover;
-    object-position: center center;
+  .hero-frame video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    max-height: 78vh;
+    object-fit: contain;
+    background: #fff;
+    margin: 0 auto;
+  }
+
+  .hero-sound {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 8px 11px;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .hero-sound:hover,
+  .hero-sound:focus-visible,
+  .hero-sound.is-on {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .hero-sound:active { opacity: 0.7; }
+
+  @media (max-width: 520px) {
+    .hero-frame video { max-height: 76vh; }
+    .hero-sound { right: 8px; bottom: 8px; }
   }
 
   .hero-caption {
@@ -561,7 +602,8 @@
   <!-- Hero -->
   <section class="hero">
     <div class="hero-frame">
-      <img src="img/look-02.jpg" alt="KAIVAN 작업실 화보">
+      <video id="heroVideo" src="media/hero-2027.mp4" autoplay muted loop playsinline preload="metadata" poster="img/hero.jpg" aria-label="KAIVAN 2027 Hero Film"></video>
+      <button type="button" class="hero-sound" id="heroSound" aria-pressed="false" aria-label="영상 소리 켜기">SOUND OFF</button>
     </div>
     <div class="hero-caption">
       <span>STUDIO ARCHIVE · Do you need some STEEZE?</span>
@@ -831,6 +873,31 @@
 </div>
 
 <script>
+  const heroVideo = document.getElementById("heroVideo");
+  const heroSound = document.getElementById("heroSound");
+  if (heroVideo && heroSound) {
+    const syncHeroSound = () => {
+      const on = !heroVideo.muted;
+      heroSound.textContent = on ? "SOUND ON" : "SOUND OFF";
+      heroSound.setAttribute("aria-pressed", on ? "true" : "false");
+      heroSound.setAttribute("aria-label", on ? "영상 소리 끄기" : "영상 소리 켜기");
+      heroSound.classList.toggle("is-on", on);
+    };
+    heroSound.addEventListener("click", () => {
+      heroVideo.muted = !heroVideo.muted;
+      if (!heroVideo.muted) {
+        heroVideo.volume = 1;
+        const p = heroVideo.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+      syncHeroSound();
+    });
+    heroVideo.addEventListener("volumechange", syncHeroSound);
+    syncHeroSound();
+    const heroPlay = heroVideo.play();
+    if (heroPlay && heroPlay.catch) heroPlay.catch(() => {});
+  }
+
   const ITEMS = [
     {
       title: "01 · KAIVAN original t-shirt",
