@@ -198,10 +198,11 @@
     color: var(--ink);
     border: 1px solid var(--ink);
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     line-height: 1;
+    white-space: nowrap;
     transition: background 0.15s, color 0.15s;
   }
 
@@ -602,8 +603,8 @@
   <!-- Hero -->
   <section class="hero">
     <div class="hero-frame">
-      <video id="heroVideo" src="media/hero-2027.mp4" autoplay muted loop playsinline preload="metadata" poster="img/hero.jpg" aria-label="KAIVAN 2027 Hero Film"></video>
-      <button type="button" class="hero-sound" id="heroSound" aria-pressed="false" aria-label="영상 소리 켜기">SOUND OFF</button>
+      <video id="heroVideo" src="media/hero-2027.mp4" autoplay muted loop playsinline preload="metadata" poster="media/hero-poster-2027.jpg" aria-label="KAIVAN 2027 Hero Film"></video>
+      <button type="button" class="hero-sound" id="heroSound" aria-pressed="false" aria-label="영상 소리 켜기">SOUND ON · 누르시오</button>
     </div>
     <div class="hero-caption">
       <span>STUDIO ARCHIVE · Do you need some STEEZE?</span>
@@ -878,7 +879,7 @@
   if (heroVideo && heroSound) {
     const syncHeroSound = () => {
       const on = !heroVideo.muted;
-      heroSound.textContent = on ? "SOUND ON" : "SOUND OFF";
+      heroSound.textContent = on ? "SOUND OFF" : "SOUND ON · 누르시오";
       heroSound.setAttribute("aria-pressed", on ? "true" : "false");
       heroSound.setAttribute("aria-label", on ? "영상 소리 끄기" : "영상 소리 켜기");
       heroSound.classList.toggle("is-on", on);
