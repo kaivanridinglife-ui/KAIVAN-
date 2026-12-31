@@ -8,7 +8,12 @@
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="wRxhCedIj1yW_fvNhGEN-KIdTAdY465ZfFmm4FEGNZo" />
 <link rel="canonical" href="https://kaivanridinglife-ui.github.io/KAIVAN-/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="KAIVAN">
 <meta property="og:title" content="-KAIVAN-">
 <meta property="og:description" content="KAIVAN Streetwear · Lookbook, Items, Crew & Events">
 <meta property="og:image" content="https://kaivanridinglife-ui.github.io/KAIVAN-/og-image.jpg">
@@ -368,8 +373,9 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+    padding: 0 16px calc(92px + env(safe-area-inset-bottom));
     overflow-y: auto;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -383,26 +389,62 @@
     gap: 12px;
   }
 
+  /* Sticky top bar: always visible while scrolling the modal */
   .modal-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 8px;
+    gap: 10px;
+    background: #ffffff;
+    border-bottom: 1.5px solid var(--ink);
+    margin: 0 -16px;
+    padding: 8px 16px;
+    padding-top: calc(8px + env(safe-area-inset-top));
   }
 
   .modal-title {
+    flex: 1 1 auto;
+    min-width: 0;
     font-family: var(--mono);
     font-size: 12px;
     font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .modal-close {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    min-width: 96px;
+    padding: 0 16px;
+    background: var(--ink);
+    color: #ffffff;
+    border: 1.5px solid var(--ink);
     font-family: var(--mono);
-    font-size: 12px;
-    min-width: 64px;
-    min-height: 40px;
-    text-align: right;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .modal-close:active {
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  .modal-close:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
   }
 
   .modal-img {
@@ -761,7 +803,7 @@
   <div class="modal-inner">
     <div class="modal-top">
       <span class="modal-title" id="mTitle"></span>
-      <button class="modal-close" id="mClose" type="button">CLOSE ✕</button>
+      <button class="modal-close" id="mClose" type="button" aria-label="뒤로 가기">← 뒤로</button>
     </div>
     <img class="modal-img" id="mImg" src="" alt="" style="display:none;">
     <video class="modal-img" id="mVideo" controls playsinline preload="metadata" style="display:none; background:#000; object-fit:contain;"></video>
@@ -779,7 +821,7 @@
   <div class="modal-inner">
     <div class="modal-top">
       <span class="modal-title" id="nTitle">2026.12.26 · Christmas After</span>
-      <button class="modal-close" id="nClose" type="button">CLOSE ✕</button>
+      <button class="modal-close" id="nClose" type="button" aria-label="뒤로 가기">← 뒤로</button>
     </div>
     <p class="modal-desc" style="margin-bottom:2px;">부산 APEC 나루공원 · 커뮤니티 모임 &amp; 굿즈 나눔</p>
     <div style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">
@@ -806,7 +848,7 @@
   <div class="modal-inner">
     <div class="modal-top">
       <span class="modal-title" id="sTitle">SURFING CREW · -KAIVAN-</span>
-      <button class="modal-close" id="sClose" type="button">CLOSE ✕</button>
+      <button class="modal-close" id="sClose" type="button" aria-label="뒤로 가기">← 뒤로</button>
     </div>
     <div style="display:flex; justify-content:center; padding:6px 0 2px;">
       <img src="img/surf-logo.png" alt="SURFING CREW" style="width:140px; height:140px; display:block; border-radius:50%;">
@@ -833,7 +875,7 @@
   <div class="modal-inner">
     <div class="modal-top">
       <span class="modal-title" id="cTitle">SCC CREW · SUICIDE CREW</span>
-      <button class="modal-close" id="cClose" type="button">CLOSE ✕</button>
+      <button class="modal-close" id="cClose" type="button" aria-label="뒤로 가기">← 뒤로</button>
     </div>
     <img src="img/crew-logo.jpg" alt="SUICIDE CREW" style="width:100%; height:auto; display:block;">
     <a href="https://www.instagram.com/scc_streetmtb/" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--rule); font-family:var(--mono); font-size:12px; color:var(--ink); text-decoration:none;">
@@ -998,54 +1040,58 @@
     });
   }
 
+  function renderItem(idx) {
+    const it = ITEMS[idx];
+    mTitle.textContent = it.title;
+    mEmpty.textContent = "PHOTO · 추가 예정";
+    const imgs = it.images || [];
+    if (imgs.length) {
+      mEmpty.style.display = "none";
+      mCount.style.display = "block";
+      mThumbs.style.display = imgs.length > 1 ? "flex" : "none";
+      mThumbs.innerHTML = "";
+      imgs.forEach(([src, label, pos, fit, poster], i) => {
+        const tb = document.createElement("button");
+        tb.type = "button";
+        tb.className = "modal-thumb" + (i === 0 ? " active" : "");
+        tb.innerHTML = `<img src="${poster || src}" alt="${label}">`;
+        tb.addEventListener("click", () => showGalleryIndex(imgs, i));
+        mThumbs.appendChild(tb);
+      });
+      showGalleryIndex(imgs, 0);
+    } else {
+      stopVideo();
+      mImg.src = "";
+      mImg.style.display = "none";
+      mEmpty.style.display = "flex";
+      mCount.style.display = "none";
+      mThumbs.style.display = "none";
+      mThumbs.innerHTML = "";
+    }
+    if (it.badge) {
+      mBadge.src = it.badge;
+      mBadge.alt = it.title;
+      mBadge.style.display = "block";
+    } else {
+      mBadge.src = "";
+      mBadge.style.display = "none";
+    }
+    mDesc.textContent = it.desc || "";
+    mDesc.style.display = it.desc ? "block" : "none";
+    mSpecs.innerHTML = it.specs
+      .map(([k, v]) => `<div class="spec-line"><span>${k}</span><span>${v}</span></div>`)
+      .join("");
+  }
+
   document.querySelectorAll("[data-item]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const it = ITEMS[Number(btn.dataset.item)];
-      mTitle.textContent = it.title;
-      const imgs = it.images || [];
-      if (imgs.length) {
-        mEmpty.style.display = "none";
-        mCount.style.display = "block";
-        mThumbs.style.display = imgs.length > 1 ? "flex" : "none";
-        mThumbs.innerHTML = "";
-        imgs.forEach(([src, label, pos, fit, poster], i) => {
-          const tb = document.createElement("button");
-          tb.type = "button";
-          tb.className = "modal-thumb" + (i === 0 ? " active" : "");
-          tb.innerHTML = `<img src="${poster || src}" alt="${label}">`;
-          tb.addEventListener("click", () => showGalleryIndex(imgs, i));
-          mThumbs.appendChild(tb);
-        });
-        showGalleryIndex(imgs, 0);
-      } else {
-        stopVideo();
-        mImg.src = "";
-        mImg.style.display = "none";
-        mEmpty.style.display = "flex";
-        mCount.style.display = "none";
-        mThumbs.style.display = "none";
-        mThumbs.innerHTML = "";
-      }
-      if (it.badge) {
-        mBadge.src = it.badge;
-        mBadge.alt = it.title;
-        mBadge.style.display = "block";
-      } else {
-        mBadge.src = "";
-        mBadge.style.display = "none";
-      }
-      mDesc.textContent = it.desc || "";
-      mDesc.style.display = it.desc ? "block" : "none";
-      mSpecs.innerHTML = it.specs
-        .map(([k, v]) => `<div class="spec-line"><span>${k}</span><span>${v}</span></div>`)
-        .join("");
-      modal.classList.add("open");
+      pushModalState({ kaivanModal: "item", itemIdx: Number(btn.dataset.item) });
     });
   });
 
-  document.getElementById("mClose").addEventListener("click", () => { stopVideo(); modal.classList.remove("open"); });
+  document.getElementById("mClose").addEventListener("click", closeTopModal);
   modal.addEventListener("click", (e) => {
-    if (e.target === modal) { stopVideo(); modal.classList.remove("open"); }
+    if (e.target === modal) closeTopModal();
   });
 
   // SCC Crew roster data (ready to fill IG handles & photos step by step)
@@ -1107,16 +1153,15 @@
   const crewMemberCards = document.getElementById("crewMemberCards");
 
   function openCrewOverview() {
-    crewModal.classList.add("open");
+    pushModalState({ kaivanModal: "crew" });
   }
   crewMemberCards.querySelectorAll("[data-open-member]").forEach((b) => {
     b.addEventListener("click", () => {
-      crewModal.classList.remove("open");
-      openMemberModal(Number(b.dataset.openMember));
+      pushModalState({ kaivanModal: "member", memberIdx: Number(b.dataset.openMember) });
     });
   });
 
-  function openMemberModal(idx) {
+  function renderMember(idx) {
     const m = CREW_MEMBERS[idx];
     mTitle.textContent = `${m.num} · ${m.name}`;
     const imgs = m.images || [];
@@ -1156,31 +1201,96 @@
       ["CREW", `<a href="https://www.instagram.com/scc_streetmtb/" target="_blank" rel="noopener" style="color:var(--ink); text-decoration:underline;">@scc_streetmtb ↗</a>`],
       ["INSTAGRAM", igVal]
     ].map(([k, v]) => `<div class="spec-line"><span>${k}</span><span>${v}</span></div>`).join("");
-    modal.classList.add("open");
   }
 
   document.getElementById("crewBannerBtn").addEventListener("click", openCrewOverview);
   document.querySelectorAll("[data-member]").forEach((btn) => {
-    btn.addEventListener("click", () => openMemberModal(Number(btn.dataset.member)));
+    btn.addEventListener("click", () => pushModalState({ kaivanModal: "member", memberIdx: Number(btn.dataset.member) }));
   });
-  document.getElementById("cClose").addEventListener("click", () => crewModal.classList.remove("open"));
+  document.getElementById("cClose").addEventListener("click", closeTopModal);
   crewModal.addEventListener("click", (e) => {
-    if (e.target === crewModal) crewModal.classList.remove("open");
+    if (e.target === crewModal) closeTopModal();
   });
 
   const surfModal = document.getElementById("surfModal");
-  document.getElementById("surfBannerBtn").addEventListener("click", () => surfModal.classList.add("open"));
-  document.getElementById("sClose").addEventListener("click", () => surfModal.classList.remove("open"));
+  document.getElementById("surfBannerBtn").addEventListener("click", () => pushModalState({ kaivanModal: "surf" }));
+  document.getElementById("sClose").addEventListener("click", closeTopModal);
   surfModal.addEventListener("click", (e) => {
-    if (e.target === surfModal) surfModal.classList.remove("open");
+    if (e.target === surfModal) closeTopModal();
   });
 
   const naruModal = document.getElementById("naruModal");
-  document.getElementById("naruEventBtn").addEventListener("click", () => naruModal.classList.add("open"));
-  document.getElementById("nClose").addEventListener("click", () => naruModal.classList.remove("open"));
+  document.getElementById("naruEventBtn").addEventListener("click", () => pushModalState({ kaivanModal: "naru" }));
+  document.getElementById("nClose").addEventListener("click", closeTopModal);
   naruModal.addEventListener("click", (e) => {
-    if (e.target === naruModal) naruModal.classList.remove("open");
+    if (e.target === naruModal) closeTopModal();
   });
+
+  /* ---------- Modal history manager (Android hardware back button support) ---------- */
+  const ALL_MODALS = [modal, crewModal, surfModal, naruModal];
+  const MODAL_BY_TYPE = { item: modal, member: modal, crew: crewModal, surf: surfModal, naru: naruModal };
+  const modalScrollMemory = new Map();
+  let historyBackPending = false;
+
+  function activeModalType() {
+    const s = history.state;
+    return s && typeof s === "object" && MODAL_BY_TYPE[s.kaivanModal] ? s.kaivanModal : null;
+  }
+
+  function applyHistoryState(state) {
+    const type = state && typeof state === "object" && MODAL_BY_TYPE[state.kaivanModal] ? state.kaivanModal : null;
+    const target = type ? MODAL_BY_TYPE[type] : null;
+    ALL_MODALS.forEach((el) => {
+      if (el !== target && el.classList.contains("open")) {
+        if (el === modal) stopVideo();
+        modalScrollMemory.set(el.id, el.scrollTop);
+        el.classList.remove("open");
+      }
+    });
+    if (!target) return;
+    if (type === "item") renderItem(state.itemIdx);
+    if (type === "member") renderMember(state.memberIdx);
+    const wasOpen = target.classList.contains("open");
+    target.classList.add("open");
+    if (type === "item" || type === "member") {
+      target.scrollTop = 0;
+    } else if (!wasOpen) {
+      target.scrollTop = modalScrollMemory.get(target.id) || 0;
+    }
+  }
+
+  function pushModalState(state) {
+    const cur = history.state;
+    const same = cur && typeof cur === "object" &&
+      cur.kaivanModal === state.kaivanModal &&
+      cur.itemIdx === state.itemIdx &&
+      cur.memberIdx === state.memberIdx;
+    if (!same) history.pushState(state, "");
+    applyHistoryState(history.state);
+  }
+
+  function closeTopModal() {
+    if (!activeModalType()) {
+      applyHistoryState(null);
+      return;
+    }
+    if (historyBackPending) return;
+    historyBackPending = true;
+    window.setTimeout(() => { historyBackPending = false; }, 600);
+    history.back();
+  }
+
+  window.addEventListener("popstate", (e) => {
+    historyBackPending = false;
+    applyHistoryState(e.state);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && activeModalType()) closeTopModal();
+  });
+
+  // Restore the open modal if the page is reloaded while a modal is open
+  if (activeModalType()) applyHistoryState(history.state);
 </script>
 </body>
 </html>
